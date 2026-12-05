@@ -1,7 +1,23 @@
-function createProject(name, todos = []) {
+function createProject(name) {
+    const validateName = (value) => {
+        if (typeof value !== "string" || value.length === 0 || value.length > 100) {
+            throw new Error("Please input a valid project name!");
+        }
+        return value;
+    };
+    let projectName = validateName(name);
+    let todos = [];
+
     return { 
-        name, 
-        todos, 
+        get name() {
+            return projectName;
+        }, 
+        set name(value) {
+            projectName = validateName(value);
+        },
+        get todos() {
+            return [...todos];
+        },
         addTodo(todo) {
             todos.push(todo);
         }, 
