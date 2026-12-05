@@ -58,4 +58,7 @@ export class Todo {
         }
         this._priority = priority;
     }
+    packForStorage() {
+        return [this._title, this._description, this._dueDate, this._priority];
+    }
 }

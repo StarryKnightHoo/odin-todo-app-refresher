@@ -1,4 +1,4 @@
-function createProject(name) {
+export function createProject(name) {
     const validateName = (value) => {
         if (typeof value !== "string" || value.length === 0 || value.length > 100) {
             throw new Error("Please input a valid project name!");
