@@ -6,7 +6,7 @@
 
  export default {
    entry: {
-     app: './src/index.js',
+     app: './src/index.html',
    },
    experiments: {
      html: true,
