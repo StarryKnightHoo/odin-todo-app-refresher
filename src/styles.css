@@ -21,6 +21,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   display: flex;
+  font-family: "Inter", sans-serif;
 }
 
 img, picture, video, canvas, svg {
@@ -45,4 +46,208 @@ h1, h2, h3, h4, h5, h6 {
 
 #root, #__next {
   isolation: isolate;
+}
+
+img {
+    width: 1em;
+    height: auto;
+}
+
+/* Variables */
+:root {
+    /* Colors */
+    --projects-section-background: #ecedf5;
+    --selected-project-color: #2e74e8;
+
+    /* Font sizes */
+     --font-project: clamp(1rem, 0.9rem + 0.3vw, 1.25rem);
+     --font-heading: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+     --font-body: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+}
+
+/* Projects section styling */
+.projects-section {
+    background-color: var(--projects-section-background);
+    height: 100vh;
+    font-size: var(--font-body);
+    padding-right: 2rem;
+    padding-left: 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.projects-section > div {
+    margin-bottom: 0.5rem;
+}
+
+.projects > div {
+    display: flex;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.projects > div > button {
+    display: flex;
+    border-style: none;
+    padding-right: 0.5em;
+    padding-left: 0.5em;
+    max-width: 400px;
+}
+
+.projects > div > button:hover {
+    cursor: pointer;
+}
+
+.projects > div > button > div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.projects > div > button > img {
+    margin-right: 0.2em;
+}
+
+.projects > div.selected > button {
+    background-color: var(--selected-project-color);
+    color: white;
+    border-radius: 5px;
+}
+
+.new-project-container {
+    display: flex;
+    cursor: pointer;
+}
+
+.new-project-container > button {
+    border-style: none;
+    cursor: pointer;
+}
+
+.selected {
+    background-color: var(--selected-project-color);
+    color: white;
+    border-radius: 5px;
+}
+
+div.selected {
+    box-sizing: content-box;
+}
+
+img.selected {
+    background-color: transparent;
+    filter: invert(1);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: var(--font-heading);
+}
+
+/* Todos section styling */
+.todos-section {
+    width: 100%;
+    padding-right: 2rem;
+    padding-left: 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.todos-section > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-heading);
+}
+
+.todos-section > div:first-child > * {
+    display: flex;
+}
+
+.todos-section > div:first-child > div {
+    font-weight: bold;
+}
+
+.todos-section > div:first-child > div > button {
+    font-size: var(--font-body);
+    align-items: center;
+    border-style: none;
+    align-self: center;
+    border: 1px solid #eceef1;
+    border-radius: 5px;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+}
+
+.todos-section > div:first-child > div > button:hover {
+    cursor: pointer;
+}
+
+.topbar {
+    margin-left: 1rem;
+}
+
+.todos-section > div:first-child > div:first-child > button {
+    font-size: var(--font-heading);
+    background-color: white;
+    border-style: none;
+}
+
+.todos-section > div:first-child > div:first-child > button:hover {
+    cursor: pointer;
+}
+
+.todos-section > div:first-child > div > button > img {
+    margin-right: 0.2rem;
+}
+
+.todos-section > div:first-child > div:first-child > div {
+    margin-left: 1rem;
+    margin-right: 0.5rem;
+}
+
+.topbar-buttons > button {
+    display: flex;
+}
+
+.topbar-buttons > button:first-child {
+    margin-right: 1.5rem;
+    background-color: var(--selected-project-color);
+    color: white;
+}
+
+.topbar-buttons > button:last-child {
+    background-color: white;
+}
+
+.todos {
+    margin-top: 1rem;
+}
+
+.todo {
+    display: flex;
+    border: 2px solid #eceef1;
+    border-radius: 5px;
+    font-size: var(--font-body);
+    padding: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.todo > div {
+    display: flex;
+}
+
+.todo button {
+    border-style: none;
+    background-color: white;
+}
+
+.todo button:hover {
+    cursor:pointer;
+}
+
+.done {
+    text-decoration: line-through;
 }
