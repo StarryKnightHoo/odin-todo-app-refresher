@@ -1,4 +1,4 @@
-export function createProjects() {
+export const projects = (function() {
     let projectsArr = [];
 
     return {
@@ -14,7 +14,7 @@ export function createProjects() {
                 alert("Please remove a valid project")
                 return
             }
-            projectsArr.splice(project, 1);
+            projectsArr.splice(index, 1);
         }
     }
-}
+})();

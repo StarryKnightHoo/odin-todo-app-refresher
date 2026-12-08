@@ -3,8 +3,8 @@ import { Todo } from "./todo.js";
 import { modals } from "./modals.js";
 import { selectProject } from "./selectProject.js";
 import { checkTodo } from "./checkTodo.js";
+import { projects } from "./projects.js";
 
-window.Todo = Todo;
 modals();
 selectProject();
 checkTodo();
