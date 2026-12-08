@@ -251,3 +251,88 @@ img.selected {
 .done {
     text-decoration: line-through;
 }
+
+
+/* Modal styling */
+dialog {
+    border: 2px solid #eceef1;
+    border-radius: 5px;
+}
+
+.project-name-container,
+.edit-project-container {
+    margin-bottom: 1rem;
+}
+
+input {
+    border: 2px solid #eceef1;
+    border-radius: 5px;
+}
+
+input:user-invalid {
+    border: 2px solid red;
+}
+
+#new-project-form,
+#edit-project-form,
+#delete-project-form,
+#confirm-delete-form,
+#add-modal-form,
+#delete-todo-form,
+#edit-modal-form {
+    display: flex;
+    flex-direction: column;
+}
+
+dialog {
+    font-size: var(--font-body);
+}
+
+#delete-project-form > button,
+#confirm-delete-form > button,
+#delete-todo-form > button {
+    background-color: red;
+    color: white;
+    border-style: none;
+    border: 1px solid #eceef1;
+    border-radius: 5px;
+    margin-top: 0.5rem;
+}
+
+#new-project-form > button,
+#edit-project-form > button,
+#add-modal-form > button,
+#edit-modal-form > button {
+    border-style: none;
+    background-color: white;
+    border-radius: 5px;
+    border: 1px solid black;
+}
+
+#new-project-form > button:hover,
+#edit-project-form > button:hover,
+#add-modal-form > button:hover,
+#edit-modal-form > button:hover {
+    cursor: pointer;
+}
+
+#add-modal-form > div,
+#edit-modal-form > div {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+textarea {
+    resize: none;
+}
+
+.radio {
+    display: flex;
+    font-size: var(--font-project);
+    align-items: center;
+}
+
+.radio > input {
+    margin-right: 1rem;
+}

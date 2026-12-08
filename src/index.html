@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-do App</title>
-    <script type="module" src="./index.js"></script>
+    <script type="module" src="./index.js" defer></script>
 </head>
 <body>
     <div class="projects-section">
@@ -31,7 +31,7 @@
         </div>
         <div class="new-project-container">
             <img src="../images/plus-svgrepo-com.svg" alt="plus sign">
-            <button>New Project</button>
+            <button data-open-modal>New Project</button>
         </div>
     </div>
     <div class="todos-section">
@@ -39,13 +39,13 @@
             <div class="topbar">
                 <img src="../images/folder-open.svg" alt="open folder">
                 <div>Default Project</div>
-                <button>
+                <button data-open-modal-two>
                     <img src="../images/pencil-svgrepo-com.svg" alt="pencil">
                 </button>
             </div>
             <div class="topbar-buttons">
-                <button>Add Todo</button>
-                <button>
+                <button data-open-modal-five>Add Todo</button>
+                <button data-open-modal-three>
                     <img src="../images/trash-can-outline.svg" alt="trashcan">
                     <div>Delete</div>
                 </button>
@@ -60,10 +60,10 @@
                     <div>Finish design mockup</div>
                 </div>
                 <div>
-                    <button>
+                    <button data-open-modal-six>
                         <img src="../images/pencil-svgrepo-com.svg" alt="pencil">
                     </button>
-                    <button>
+                    <button data-open-modal-seven>
                         <img src="../images/trash-can-outline.svg" alt="trashcan">
                     </button>
                 </div>
@@ -76,10 +76,10 @@
                     <div>Finish math homework</div>
                 </div>
                 <div>
-                    <button>
+                    <button data-open-modal-six>
                         <img src="../images/pencil-svgrepo-com.svg" alt="pencil">
                     </button>
-                    <button>
+                    <button data-open-modal-seven>
                         <img src="../images/trash-can-outline.svg" alt="trashcan">
                     </button>
                 </div>
@@ -92,15 +92,119 @@
                     <div>Finish english homework</div>
                 </div>
                 <div>
-                    <button>
+                    <button data-open-modal-six>
                         <img src="../images/pencil-svgrepo-com.svg" alt="pencil">
                     </button>
-                    <button>
+                    <button data-open-modal-seven>
                         <img src="../images/trash-can-outline.svg" alt="trashcan">
                     </button>
                 </div>
             </div>
         </div>
     </div>
+    <dialog data-modal data-modals>
+        <form id="new-project-form" method="post" action="">
+            <div class="project-name-container">
+                <label for="name">Project Name</label>
+                <input type="text" id="name" name="name" minlength="1" maxlength="100" required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </dialog>
+    <dialog data-modal-two data-modals>
+        <form id="edit-project-form" method="post" action="">
+            <div class="edit-project-container">
+                <label for="edit-name">Project Name</label>
+                <input type="text" id="edit-name" name="edit-name" minlength="1" maxlength="100" required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </dialog>
+    <dialog data-modal-three data-modals>
+        <div id="delete-project-form">
+            <div>Delete Project?</div>
+            <button data-open-modal-four>Delete</button>
+        </div>
+    </dialog>
+    <dialog data-modal-four data-modals>
+        <div id="confirm-delete-form">
+            <div>Are you sure?</div>
+            <button type="submit">Delete</button>
+        </div>
+    </dialog>
+    <dialog data-modal-five data-modals>
+        <form id="add-modal-form" method="post" action="">
+            <div class="todo-name">
+                <label for="todo-title">Title</label>
+                <input type="text" id="todo-title" name="todo-title" required>
+            </div>
+            <div class="todo-description">
+                <label for="todo-description">Description</label>
+                <textarea rows="3" cols="12" maxlength="500"></textarea>
+            </div>
+            <div class="todo-date">
+                <label for="todo-due-date">Due Date</label>
+                <input class="input-date" type="datetime-local" required id="todo-due-date" name="todo-due-date">
+            </div>
+            <div>
+                <div class="priority">Priority</div>
+                <div>
+                    <div class="radio">
+                        <input type="radio" id="high" name="priority" value="high">
+                        <label for="high">High</label>
+                    </div>
+                    <div class="radio">
+                        <input type="radio" id="medium" name="priority" value="medium" checked>
+                        <label for="medium">Medium</label>
+                    </div>
+                    <div class="radio">
+                        <input type="radio" id="low" name="priority" value="low">
+                        <label for="low">Low</label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit">Add Todo</button>
+        </form>
+    </dialog>
+    <dialog data-modal-six data-modals>
+        <form id="edit-modal-form" method="post" action="">
+            <div class="todo-name">
+                <label for="edit-todo-title">Title</label>
+                <input type="text" id="edit-todo-title" name="edit-todo-title" required>
+            </div>
+            <div class="todo-description">
+                <label for="edit-todo-description">Description</label>
+                <textarea rows="3" cols="12" maxlength="500"></textarea>
+            </div>
+            <div class="todo-date">
+                <label for="edit-todo-due-date">Due Date</label>
+                <input class="input-date" type="datetime-local" required id="edit-todo-due-date" name="edit-todo-due-date">
+            </div>
+            <div>
+                <div class="priority">Priority</div>
+                <div>
+                    <div class="radio">
+                        <input type="radio" id="high" name="edit-priority" value="high">
+                        <label for="high">High</label>
+                    </div>
+                    <div class="radio">
+                        <input type="radio" id="medium" name="edit-priority" value="medium">
+                        <label for="medium">Medium</label>
+                    </div>
+                    <div class="radio">
+                        <input type="radio" id="low" name="edit-priority" value="low">
+                        <label for="low">Low</label>
+                    </div>
+                </div>
+            </div>
+            <button type="submit">Add Todo</button>
+        </form>
+    </dialog>
+    <dialog data-modal-seven data-modals>
+        <div id="delete-todo-form">
+            <div>Delete Todo?</div>
+            <button type="submit">Delete</button>
+        </div>
+    </dialog>
 </body>
 </html>
