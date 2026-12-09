@@ -1,5 +1,6 @@
 import { createProject } from "./project.js";
 import { Todo } from "./todo.js";
+import { displayProjects } from "./displayProjects.js";
 
 export function loadStorage() {
     for (let i = 0; i < localStorage.length; i++) {
@@ -12,4 +13,6 @@ export function loadStorage() {
         project.addTodo(todoToAdd);
        });
     }
+
+    displayProjects();
 }

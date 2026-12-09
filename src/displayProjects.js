@@ -14,7 +14,7 @@ export function displayProjects() {
         let text = document.createElement("div");
         projectDiv.classList.add("project");
         img.setAttribute("src", folderImg);
-        img.setAttribute("alt", folder);
+        img.setAttribute("alt", "folder");
         text.textContent = project.name;
 
         projectsDiv.appendChild(projectDiv);
