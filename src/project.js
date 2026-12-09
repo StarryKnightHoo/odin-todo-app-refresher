@@ -1,7 +1,16 @@
+import { projects } from "./projects.js";
+
 export function createProject(name) {
     const validateName = (value) => {
+        let currentProjects = projects.projectsArr;
+        let currentNames = currentProjects.map((prj) => prj.name);
+
+
         if (typeof value !== "string" || value.length === 0 || value.length > 100) {
             throw new Error("Please input a valid project name!");
+        }
+        if (currentNames.includes(value)) {
+            throw new Error("Please input a different name!")
         }
         return value;
     };

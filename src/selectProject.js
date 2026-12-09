@@ -15,6 +15,11 @@ export function selectProject() {
             })
             project.classList.add("selected");
             img.classList.add("selected");
+            let topbar = document.querySelector(".topbar");
+            let placehold = topbar.querySelector("div");
+            let selected = document.querySelector(".selected");
+            let prjName = selected.querySelector("div").textContent;
+            placehold.textContent = prjName;
         })
     })
 }

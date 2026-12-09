@@ -11,9 +11,5 @@ export function defaultProject() {
         projects.addProject(defaultPrj);
         addToStorage(defaultPrj);
     }
-    if (localStorage.getItem("Default Project") != null) {
-        let defaultPrj = createProject("Default Project")
-        projects.addProject(defaultPrj);
-    }
     displayProjects();
 }

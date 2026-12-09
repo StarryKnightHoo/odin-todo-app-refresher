@@ -1,3 +1,7 @@
+import { displayProjects } from "./displayProjects.js";
+import { newProjects } from "./newProjects.js";
+import { selectProject } from "./selectProject.js";
+
 export const projects = (function() {
     let projectsArr = [];
 
@@ -7,6 +11,8 @@ export const projects = (function() {
         },
         addProject(project) {
             projectsArr.push(project);
+            displayProjects();
+            selectProject();
         },
         deleteProject(project) {
             let index = projectsArr.indexOf(project);
@@ -15,6 +21,7 @@ export const projects = (function() {
                 return
             }
             projectsArr.splice(index, 1);
+            displayProjects();
         }
     }
 })();
