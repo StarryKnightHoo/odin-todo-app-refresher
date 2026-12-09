@@ -3,6 +3,7 @@ import { Todo } from "./todo.js";
 import { displayProjects } from "./displayProjects.js";
 import { projects } from "./projects.js";
 import { addToStorage } from "./addToStorage.js";
+import { checkTodo } from "./checkTodo.js";
 
 export function loadStorage() {
     for (let i = 0; i < localStorage.length; i++) {

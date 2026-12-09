@@ -9,13 +9,14 @@ import { loadStorage } from "./loadStorage.js";
 import { newProjects } from "./newProjects.js";
 import { editProject } from "./editProject.js";
 import { deleteProject } from "./deleteProject.js";
+import { newTodos } from "./newTodos.js";
 
 window.projects = projects;
 modals();
 loadStorage();
 defaultProject();
 selectProject();
-checkTodo();
 newProjects();
 editProject();
 deleteProject();
+newTodos();
