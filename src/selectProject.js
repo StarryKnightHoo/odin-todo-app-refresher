@@ -1,3 +1,5 @@
+import { displayTodos } from "./displayTodos.js";
+
 export function selectProject() {
     let projects = document.querySelectorAll(".project");
     projects.forEach(project => {
@@ -26,6 +28,8 @@ export function selectProject() {
             let placeholder = placeholderContainer.querySelector("div").textContent;
             const modal = document.querySelector("[data-modal-two]");
             input.setAttribute("placeholder", placeholder);
+
+            displayTodos();
         })
     })
 }
