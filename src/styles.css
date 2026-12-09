@@ -98,6 +98,10 @@ img {
     cursor: pointer;
 }
 
+.new-project-container > button {
+    white-space: nowrap;
+}
+
 .projects > div > button > div {
     white-space: nowrap;
     overflow: hidden;

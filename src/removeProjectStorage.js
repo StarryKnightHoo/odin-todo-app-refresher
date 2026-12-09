@@ -1,3 +1,3 @@
-function removeProjectStorage(project) {
+export function removeProjectStorage(project) {
     localStorage.removeItem(project.name);
 }
