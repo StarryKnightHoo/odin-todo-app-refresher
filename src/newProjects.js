@@ -3,7 +3,7 @@ import { projects } from "./projects.js";
 import { addToStorage } from "./addToStorage.js";
 import { add } from "date-fns";
 
-export function newProjects(project) {
+export function newProjects() {
     let form = document.querySelector("#new-project-form");
     let input = form.querySelector("input");
     const modal = document.querySelector("[data-modal]");

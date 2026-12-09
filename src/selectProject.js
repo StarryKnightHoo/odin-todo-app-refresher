@@ -20,6 +20,12 @@ export function selectProject() {
             let selected = document.querySelector(".selected");
             let prjName = selected.querySelector("div").textContent;
             placehold.textContent = prjName;
+            let form = document.querySelector("#edit-project-form");
+            let input = form.querySelector("input");
+            let placeholderContainer = document.querySelector(".selected");
+            let placeholder = placeholderContainer.querySelector("div").textContent;
+            const modal = document.querySelector("[data-modal-two]");
+            input.setAttribute("placeholder", placeholder);
         })
     })
 }

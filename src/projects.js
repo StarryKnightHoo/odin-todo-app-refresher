@@ -7,7 +7,7 @@ export const projects = (function() {
 
     return {
         get projectsArr() {
-            return [...projectsArr];
+            return projectsArr;
         },
         addProject(project) {
             projectsArr.push(project);
