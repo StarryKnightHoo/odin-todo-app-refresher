@@ -1,8 +1,13 @@
 import { projects } from "./projects.js";
+import { addToStorage } from "./addToStorage.js";
 import checkboxImg from "../images/checkbox-blank-outline.svg";
 import checkedCheckbox from "../images/checkbox-marked-outline.svg";
 import pencilImg from "../images/pencil-svgrepo-com.svg";
 import trashImg from "../images/trash-can-outline.svg";
+import { deleteTodos } from "./deleteTodos.js";
+import { checkTodo } from "./checkTodo.js";
+import { editTodos } from "./editTodos.js";
+
 
 export function displayTodos() {
     let selected = document.querySelector(".selected");
@@ -51,27 +56,9 @@ export function displayTodos() {
                 editTodoBtn.appendChild(editImage);
                 deleteTodoBtn.appendChild(deleteImage);
 
-                
-                button.addEventListener("click", () => {
-                    todosDiv.classList.toggle("done");
-                    if (todosDiv.classList.contains("done")) {
-                        image.setAttribute("src", checkedCheckbox);
-                        image.setAttribute("alt", "checked checkbox");
-                        } else {
-                            image.setAttribute("src", checkboxImg);
-                            image.setAttribute("alt", "check box")
-                        }
-                });
-
-                    deleteTodoBtn.addEventListener("click", () => {
-                    //project.deleteTodo(todo);
-                    //addToStorage(project);
-                    //displayTodos();
-                    });
-
-                    editTodoBtn.addEventListener("click", () => {
-                    // open the edit modal for this todo
-                    });
+                checkTodo(button, todosDiv, image);
+                deleteTodos(deleteTodoBtn, prj, todo);
+                editTodos(editTodoBtn, todo);
             })
         }
     })

@@ -11,8 +11,6 @@ import { editProject } from "./editProject.js";
 import { deleteProject } from "./deleteProject.js";
 import { newTodos } from "./newTodos.js";
 
-window.projects = projects;
-modals();
 loadStorage();
 defaultProject();
 selectProject();
@@ -20,3 +18,4 @@ newProjects();
 editProject();
 deleteProject();
 newTodos();
+modals()
